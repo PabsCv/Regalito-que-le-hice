@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feliz cumpleaños</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Nunito:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      gap: 26px;
+      padding: 24px 16px 110px;
+      text-align: center;
+      color: #fdf3e1;
+      font-family: Nunito, system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 40%, #4a3570, #1c1d48 55%, #080c24)
+    }
+
+    h1 {
+      font: italic 500 clamp(38px, 10vw, 68px)/1.05 'Cormorant Garamond', Georgia, serif;
+      text-shadow: 0 0 28px rgba(255, 217, 138, .55)
+    }
+
+    p {
+      font-size: 15px;
+      opacity: .9
+    }
+
+    #cielo {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    #cielo i {
+      position: absolute;
+      border-radius: 70%;
+      background: #fff;
+      animation: parpadeo 2.5s ease-in-out infinite alternate
+    }
+
+    #cielo b {
+      position: absolute;
+      top: -30px;
+      width: 11px;
+      height: 16px;
+      border-radius: 80% 0 80% 0;
+      opacity: .8;
+      animation: caer linear infinite
+    }
+
+    @keyframes parpadeo {
+      to {
+        opacity: .15
+      }
+    }
+
+    @keyframes caer {
+      to {
+        transform: translate(70px, 115vh) rotate(600deg)
+      }
+    }
+
+    #paquete {
+      width: min(380px, 90vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    #salida {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 1.1s ease .5s, opacity .3s ease .5s, margin 1.1s ease .5s
+    }
+
+    #salida>div {
+      min-height: 0;
+      overflow: hidden
+    }
+
+    #sobre {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/2;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      animation: flotar 3s ease-in-out infinite alternate
+    }
+
+    #paquete.listo #salida {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: -40px
+    }
+
+    @keyframes flotar {
+      to {
+        transform: translateY(-10px)
+      }
+    }
+
+    #sobre span {
+      position: absolute;
+      display: block
+    }
+
+    .fondo {
+      inset: 0;
+      background: #d9b98a;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .5)
+    }
+
+    .nota {
+      background: #fdf3e1;
+      border-radius: 12px;
+      color: #2b2340;
+      opacity: 1;
+      padding: 26px 22px 62px;
+      font: italic 500 clamp(22px, 6vw, 28px)/1.35 'Cormorant Garamond', Georgia, serif
+    }
+
+    .frente {
+      inset: 0;
+      background: #f0d5a8;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 10px;
+      z-index: 2
+    }
+
+    .solapa {
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 60%;
+      background: #e6c491;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .6s, z-index 0s .3s;
+      z-index: 3
+    }
+
+    .sello {
+      left: 50%;
+      top: 56%;
+      width: 54px;
+      height: 54px;
+      margin: -27px;
+      border-radius: 50%;
+      background: #e0668f;
+      border: 3px solid #f7a8c2;
+      color: #fff;
+      font-size: 24px;
+      line-height: 48px;
+      z-index: 4;
+      transition: opacity .3s;
+      box-shadow: 0 0 22px rgba(247, 168, 194, .8)
+    }
+
+    .abierto {
+      animation: none !important;
+      cursor: default !important
+    }
+
+    .abierto .solapa {
+      transform: rotateX(180deg);
+      z-index: 0
+    }
+
+    .abierto .sello {
+      opacity: 0
+    }
+
+    #entrar {
+      display: inline-block;
+      background: #ffd98a;
+      color: #2a1c05;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 99px;
+      box-shadow: 0 0 30px rgba(255, 217, 138, .6);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .8s 1.2s, visibility 0s 1.2s
+    }
+
+    #entrar.ver {
+      visibility: visible;
+      opacity: 1
+    }
+
+    #pasto {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100px;
+      pointer-events: none
+    }
+
+    @media(max-height:620px) {
+      body {
+        gap: 14px
+      }
+
+      #paquete {
+        width: min(300px, 90vw)
+      }
+
+      .nota {
+        font-size: 20px
+      }
+
+      h1 {
+        font-size: 34px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition-duration: 0s !important
+      }
+
+      #cielo b {
+        display: none
+      }
+    }
+  
+    #explica {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      gap: 20px;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 35%, #4a3570, #1c1d48 55%, #080c24);
+      transition: opacity .8s, visibility .8s
+    }
+
+    #explica>* {
+      flex-shrink: 0
+    }
+
+    #explica p {
+      max-width: 420px;
+      font: italic 500 23px/1.4 'Cormorant Garamond', Georgia, serif
+    }
+
+    #explica.fuera {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #girasol {
+      width: 170px;
+      height: 210px
+    }
+
+    #cabeza {
+      animation: mece 3s ease-in-out infinite alternate;
+      transform-origin: 85px 80px
+    }
+
+    @keyframes mece {
+      from {
+        transform: rotate(-6deg)
+      }
+
+      to {
+        transform: rotate(6deg)
+      }
+    }
+
+    #seguir {
+      font: 600 15px Nunito, system-ui, sans-serif;
+      background: #ffd98a;
+      color: #2a1c05;
+      border: 0;
+      border-radius: 99px;
+      padding: 13px 30px;
+      cursor: pointer
+    }
+  </style>
+</head>
+
+<body>
+  <section id="explica">
+    <svg id="girasol" viewBox="0 0 170 210" aria-label="Girasol">
+      <path d="M85 90 Q78 150 85 208" stroke="#4fae84" stroke-width="7" fill="none" stroke-linecap="round" />
+      <path d="M82 160 Q42 160 30 128 Q70 126 82 160 M83 180 Q122 178 138 146 Q96 148 83 180" fill="#3d9170" />
+      <g id="cabeza"></g>
+    </svg>
+    <!-- CAMBIA AQUÍ LA EXPLICACIÓN -->
+    <p>Este es un regalito que hice para ti. Primero hay una cartita para empezar, después vamos a pasar por un jardín, donde cada semilla guarda un mensaje, una canción y una carta, 
+      y para terminar algo mas especial que espero te saque esa sonrisita tan bonita que tienes.</p>
+    <button id="seguir">Continuar</button>
+  </section>
+  <div id="cielo" aria-hidden="true"></div>
+  <h1>Feliz cumpleaños,<br>bonita</h1>
+  <p id="pista">Tócalo para abrirlo, espero te guste <3.</p>
+  <div id="paquete">
+  <div id="salida"><div><p class="nota">Lo hice para ti, espero al menos si te saque una pequeña sonrisa y te alegre el dia</p></div></div>
+  <button id="sobre" aria-label="Abrir el sobre">
+    <span class="fondo"></span>
+    <span class="frente"></span>
+    <span class="solapa"></span>
+    <span class="sello">♥</span>
+  </button>
+  </div>
+  <a id="entrar" href="jardin-de-luz.html">Ir al jardín</a>
+  <svg id="pasto" viewBox="0 0 1200 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <script>
+    const $ = id => document.getElementById(id), colores = ['#f28bb2', '#ffc25c', '#b9a5ff', '#ff8f70', '#7cc8ff'];
+    function pon(tag, css) { const e = document.createElement(tag); e.style.cssText = css; $('cielo').appendChild(e) }
+    for (let i = 0; i < 70; i++)pon('i', `left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;width:${i % 6 ? 2 : 3}px;height:${i % 6 ? 2 : 3}px;animation-delay:-${i % 9 / 3}s`);
+    for (let i = 0; i < 16; i++)pon('b', `left:${(i * 29) % 100}%;background:${colores[i % 5]};animation-duration:${9 + i % 6}s;animation-delay:-${(i * 13) % 11}s`);
+
+    let s = '<path d="M0 60 Q300 20 600 55 T1200 45 V100 H0Z" fill="#0e241f"/>';
+    for (let i = 0, x = 10; x < 1200; i++, x += 34) {
+      const y = 45 + (i * 19) % 35, c = colores[i % 5];
+      s += `<path d="M${x} ${y} q5 25 0 60" stroke="#3d9170" stroke-width="2.5" fill="none"/>`;
+      for (let k = 0; k < 6; k++)s += `<ellipse cx="${x}" cy="${y - 8}" rx="5.5" ry="9" fill="${c}" transform="rotate(${k * 60} ${x} ${y})"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="4.5" fill="#ffe9a8"/>`;
+    }
+    $('pasto').innerHTML = s;
+
+    // Girasol
+    let g = '';
+    for (let k = 0; k < 32; k++) g += `<ellipse cx="85" cy="${k % 2 ? 36 : 32}" rx="10" ry="27" fill="${k % 2 ? '#ffd23f' : '#f5a623'}" transform="rotate(${k * 11.25} 85 80)"/>`;
+    g += '<circle cx="85" cy="80" r="31" fill="#6b3f1d"/>';
+    for (let k = 1; k < 60; k++) { const r = 3.6 * Math.sqrt(k), a = k * 2.4; g += `<circle cx="${85 + r * Math.cos(a)}" cy="${80 + r * Math.sin(a)}" r="1.8" fill="#3d220f"/>` }
+    $('cabeza').innerHTML = g;
+    $('seguir').onclick = () => $('explica').classList.add('fuera');
+
+    $('sobre').onclick = () => { $('sobre').classList.add('abierto'); $('paquete').classList.add('listo'); $('entrar').classList.add('ver'); $('pista').textContent = 'Regalito para ti.' };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Un jardín para ti</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Nunito:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --noche: #0b1026;
+      --crema: #fdf3e1;
+      --oro: #ffd98a
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--noche);
+      color: var(--crema);
+      font-family: Nunito, system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center
+    }
+
+    h1,
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500
+    }
+
+    button {
+      font: 600 15px Nunito, system-ui, sans-serif;
+      border-radius: 99px;
+      border: 1px solid var(--oro);
+      background: transparent;
+      color: var(--crema);
+      padding: 11px 24px;
+      cursor: pointer
+    }
+
+    button.lleno {
+      background: var(--oro);
+      color: #2a1c05
+    }
+
+    button:focus-visible,
+    .semilla:focus-visible {
+      outline: 2px solid var(--oro);
+      outline-offset: 3px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .tallo,
+      .trazo {
+        stroke-dashoffset: 0 !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <style>
+    main {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden
+    }
+
+    #escena {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .capa {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      gap: 18px;
+      background: rgba(8, 12, 32, .88);
+      transition: opacity .8s, visibility .8s;
+      z-index: 3
+    }
+
+    .capa.oculta {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .capa h1 {
+      font-size: 44px;
+      line-height: 1.05
+    }
+
+    #musica {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 14px;
+      font-size: 13px;
+      z-index: 2
+    }
+
+    #cuenta {
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      font-size: 13px;
+      opacity: .8
+    }
+
+    #tarjeta {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 10px;
+      width: max-content;
+      max-width: calc(100% - 48px);
+      background: var(--crema);
+      color: #2b2340;
+      border-radius: 14px;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px
+    }
+
+    #texto {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.2
+    }
+
+    #cancion {
+      font-size: 11px;
+      color: #6b5a86;
+      font-style: italic
+    }
+
+    #cancion:empty {
+      display: none
+    }
+
+    #abrir {
+      display: none;
+      margin-top: 4px;
+      padding: 5px 14px;
+      font-size: 13px
+    }
+
+    .semilla:focus:not(:focus-visible) { outline: none }
+
+    .semilla {
+      cursor: pointer
+    }
+
+    .tallo {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: trazar 1s ease-out forwards
+    }
+
+    .trazo {
+      fill: none;
+      stroke: #ffd98a;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: trazar 1s ease-out 2.9s forwards
+    }
+
+    @keyframes trazar {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    .brote {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: brotar .9s cubic-bezier(.3, 1.5, .5, 1) .7s both
+    }
+
+    @keyframes brotar {
+      from {
+        transform: scale(0) rotate(-60deg)
+      }
+    }
+
+    .mece {
+      animation: mecer 5s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+      transform-box: fill-box
+    }
+
+    @keyframes mecer {
+      from {
+        transform: rotate(-1.5deg)
+      }
+
+      to {
+        transform: rotate(1.5deg)
+      }
+    }
+
+    .parpadea {
+      animation: parp 3s ease-in-out infinite alternate
+    }
+
+    @keyframes parp {
+      to {
+        opacity: .15
+      }
+    }
+
+    .pulso {
+      animation: pulso 1.6s ease-in-out infinite alternate
+    }
+
+    @keyframes pulso {
+      to {
+        opacity: .3
+      }
+    }
+
+    .flota {
+      animation: flota 4s ease-in-out infinite alternate
+    }
+
+    @keyframes flota {
+      to {
+        transform: translate(12px, -18px)
+      }
+    }
+
+    .fugaz {
+      opacity: 0;
+      animation: fugaz 9s linear infinite
+    }
+
+    @keyframes fugaz {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0)
+      }
+
+      3% {
+        opacity: 1
+      }
+
+      11% {
+        opacity: 0;
+        transform: translate(-170px, 95px)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-170px, 95px)
+      }
+    }
+
+    .aurora {
+      animation: aurora 12s ease-in-out infinite alternate
+    }
+
+    @keyframes aurora {
+      to {
+        transform: translate(45px, 18px);
+        opacity: .55
+      }
+    }
+
+    .petalo {
+      animation: caer linear infinite backwards
+    }
+
+    @keyframes caer {
+      from {
+        transform: translate(0, -900px) rotate(0)
+      }
+
+      to {
+        transform: translate(50px, 740px) rotate(540deg)
+      }
+    }
+
+    #estrellas.fiesta {
+      animation: brillo 1.4s ease-in-out 3.6s infinite alternate
+    }
+
+    @keyframes brillo {
+      to {
+        filter: drop-shadow(0 0 7px #ffd98a)
+      }
+    }
+
+    #cuenta {
+      display: flex;
+      gap: 7px;
+      top: 22px
+    }
+
+    #cuenta i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--oro);
+      transition: background .5s
+    }
+
+    #cuenta i.si {
+      background: var(--oro)
+    }
+
+    #musica {
+      background: rgba(255, 255, 255, .1);
+      backdrop-filter: blur(8px)
+    }
+
+    #tarjeta {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .45)
+    }
+
+    #inicio {
+      background: radial-gradient(circle at 50% 42%, rgba(90, 63, 114, .82), rgba(8, 12, 32, .96) 70%)
+    }
+
+    #inicio h1 {
+      font-style: italic;
+      text-shadow: 0 0 24px rgba(255, 217, 138, .45)
+    }
+
+    #sello {
+      width: 96px;
+      height: 96px;
+      animation: girar 30s linear infinite
+    }
+
+    @keyframes girar {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    #entrar {
+      box-shadow: 0 0 28px rgba(255, 217, 138, .5)
+    }
+
+    .hoja {
+      background: var(--crema);
+      color: #2b2340;
+      border-radius: 8px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 0 0 6px var(--crema), 0 0 0 7px #cda96a, 0 24px 60px rgba(0, 0, 0, .6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .hoja h1 {
+      font-size: 34px;
+      font-style: italic
+    }
+
+    #firma {
+      text-align: right;
+      font: italic 500 19px 'Cormorant Garamond', Georgia, serif
+    }
+  
+    .capa { overflow-y: auto; justify-content: safe center }
+    .capa > * { flex-shrink: 0 }
+    #tarjeta { width: min(340px, calc(100% - 32px)); bottom: max(10px, env(safe-area-inset-bottom)) }
+    #abrir { flex-shrink: 0 }
+    @media (min-width: 700px) and (min-height: 700px) {
+      #texto { font-size: 21px }
+      #cancion { font-size: 13px }
+      #tarjeta { width: 420px }
+      .hoja { max-width: 460px }
+    }
+    @media (max-height: 520px) {
+      #tarjeta { left: 10px; transform: none; width: min(230px, 34vw) }
+      #sello { width: 56px; height: 56px }
+      .capa { gap: 10px; padding: 16px }
+      .capa h1 { font-size: 30px }
+    }
+    .chispa { animation: chispa 1.1s ease-out .9s both }
+    @keyframes chispa {
+      0% { opacity: 0; transform: translate(0, 0) }
+      15% { opacity: 1 }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) }
+    }
+    .llega { animation: llega 2.6s ease-out 1.2s both }
+    @keyframes llega { from { opacity: 0; transform: translate(var(--x), -90px) } }
+    .vuela { animation: vuela 3s ease-in-out infinite alternate }
+    @keyframes vuela { to { transform: translate(7px, -9px) } }
+    .ala { animation: aletea .28s ease-in-out infinite alternate; transform-origin: 0 0 }
+    @keyframes aletea { to { transform: scaleX(.3) } }
+    @media (prefers-reduced-motion:reduce) { .chispa { display: none } }
+  
+    .acciones { display: flex; align-items: center; gap: 12px }
+    #siguiente { display: none; width: 42px; height: 42px; border-radius: 50%; margin-top: 4px; background: #2b2340; color: #ffd98a; font-size: 22px; line-height: 42px; text-decoration: none }
+    #siguiente.ver { display: inline-block; animation: empuja .8s ease-in-out infinite alternate }
+    @keyframes empuja { to { transform: translateX(6px) } }
+  </style>
+  <main>
+    <svg id="escena" viewBox="18 75 364 625" preserveAspectRatio="xMidYMax meet" aria-label="Jardín de noche">
+      <defs>
+        <linearGradient id="cielo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="700">
+          <stop offset="0" stop-color="#080c24" />
+          <stop offset=".6" stop-color="#262456" />
+          <stop offset="1" stop-color="#5a3f72" />
+        </linearGradient>
+        <radialGradient id="luz">
+          <stop offset="0" stop-color="#fff6c4" />
+          <stop offset=".25" stop-color="#ffe27a" stop-opacity=".8" />
+          <stop offset="1" stop-color="#ffe27a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="verde">
+          <stop offset="0" stop-color="#5ff0c0" stop-opacity=".35" />
+          <stop offset="1" stop-color="#5ff0c0" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="rosa">
+          <stop offset="0" stop-color="#c77dff" stop-opacity=".35" />
+          <stop offset="1" stop-color="#c77dff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="cola" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-color="#fff" />
+        </linearGradient>
+      </defs>
+      <rect x="-2000" y="-1500" width="4400" height="2300" fill="url(#cielo)" />
+      <ellipse class="aurora" cx="90" cy="250" rx="230" ry="80" fill="url(#verde)" transform-origin="90 250" />
+      <ellipse class="aurora" cx="310" cy="320" rx="230" ry="100" fill="url(#rosa)" style="animation-delay:-6s" />
+      <g id="fondo"></g>
+      <g id="fugaces"></g>
+      <g transform="translate(10 20)">
+      <circle cx="335" cy="95" r="55" fill="url(#luz)" opacity=".35" />
+      <circle cx="335" cy="95" r="22" fill="#fdf3e1" />
+      <circle cx="345" cy="88" r="20" fill="#10143a" />
+      <circle cx="322" cy="100" r="3" fill="#e8d9bc" />
+      <circle cx="331" cy="111" r="2" fill="#e8d9bc" />
+      </g>
+      <g id="estrellas"></g>
+      <path d="M-2000 500 H0 Q90 430 190 485 T400 460 Q600 420 800 480 T1300 470 H2400 V1200 H-2000Z" fill="#1d2a4d" />
+      <g id="pinos"></g>
+      <path d="M-2000 540 H0 Q110 500 220 535 T400 520 Q600 495 800 535 T1300 525 H2400 V1200 H-2000Z" fill="#14303a" />
+      <path d="M-2000 575 H0 Q200 540 400 575 H2400 V1200 H-2000Z" fill="#0e241f" />
+      <g id="pasto"></g>
+      <g id="jardin"></g>
+      <g id="luciernagas"></g>
+      <g id="lluvia"></g>
+    </svg>
+    <div id="cuenta" aria-live="polite"></div>
+    <button id="musica" aria-pressed="false">Música</button>
+    <div id="tarjeta" aria-live="polite">
+      <p id="texto"></p>
+      <p id="cancion"></p>
+      <div class="acciones">
+        <button id="abrir" class="lleno">Abrir tu carta</button>
+        <a id="siguiente" href="final.html" aria-label="Ir a la siguiente página">➜</a>
+      </div>
+    </div>
+    <section class="capa oculta" id="carta" role="dialog" aria-label="Carta">
+      <div class="hoja">
+        <h1 id="saludo"></h1>
+        <p id="cuerpo"
+          style="font:500 21px/1.5 'Cormorant Garamond',Georgia,serif;white-space:pre-line;text-align:left"></p>
+        <p id="firma"></p>
+      </div>
+      <button id="cerrar">Volver al jardín</button>
+      <button id="otra">Sembrar de nuevo</button>
+    </section>
+  </main>
+  <script>
+    // ===== aqui van los textos ksaghashk =====
+    const CONFIG = {
+      titulo: "Un pequeño jardín para ti bonita",
+      subtitulo: "Toca cada semilla para que sepas cuanto te quiero",
+      saludo: "Para ti",
+      carta: "Espero que te guste este jardín y que sepas que te quiero mucho.\nGracias primero por dejarme estar cerca y segundo por dejarme hacerte sonreír.",
+      firma: "Pablin o Tomy",
+      // Usa \n para saltar de renglón. Si la dejas vacía, sale la carta general de arriba.
+      flores: [
+        {
+          mensaje: "Primera cosa que te quiero decir es que estas bien wonita, la verdad",
+          carta: "Sabes que te quiero demasiado pasatela bien y espero que hayas comido rico bonita.",
+          cancion: "Yellow jijij", audio: "Cancion1.mp3", color: "#f28bb2"
+        },
+        {
+          mensaje: "Segundo Feliz cumpleaños guapa, te quiero pasatela bien.",
+          carta: "Espero que te guste el regalo que te hice, no es mucho pero es de corazón, espero que esto te saque una pequeña sonrisa y que cada que veas el cielo te recuerde a esa canción y pues espero que te la estes pasando bien y que te la hayas pasado muy bien ",
+          cancion: "Espero te guste la canción", audio: "Cancion2.mp3", color: "#ffc25c"
+        },
+        {
+          mensaje: "Espero que te gusten los regalos que te hice se que no es mucho pero son de corazón.",
+          carta: "Bueno como te lo dije todo es un proceso, a nadie nos gusta los cambios y se que a ti menos, pero espero que este cambio en tu pumpleaños te guste, te lo hice especialemnte para ti, por que siento que te lo mereces sabes, de poco en poco te dije pero siento que esto si te lo mereces",
+          cancion: "Esta te la dedico por bonita", audio: "Cancion3.mp3", color: "#b9a5ff"
+        },
+        {
+          mensaje: "Espero que despues de esto sepas que eres la primera persona que hago cosas asi por alguien",
+          carta: "Ahora algo que quiero que sepas es que la exclusividad que te doy te agrade, al final de cuentas lo importante es volverte a conocer, porque se que cambiamos y cambiaste y quiero cnocer a la nueva dani y esto es tu regalito algo pequeño",
+          cancion: "La vedad son para tus ojos", audio: "Cancion4.mp3", color: "#ff8f70"
+        },
+        {
+          mensaje: "Y si me dejas y me lo permites seguire haciendote cositas asi",
+          carta: "Ahora para esta ultima carta, puse una cancion que sienton, no lo se que te representa, eres muy genial, me encanta que jales a cualquier plan, ya sea, algo movido o algo tranquilo y eso es cool sabes ya que nadie hace eso y wow enserio hay muchas cosas que quiero que sepas pero siento que no acabaria de decirtelas y por mucho que digas ya lo se me gusta repetirtelo",
+          cancion: "Y esta es la que mas te representa", audio: "Cancion5.mp3", color: "#7cc8ff"
+        }
+      ]
+    };
+    // ==================================
+    const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+    function el(p, t, a) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e }
+    const POS = [[62, 450], [131, 395], [200, 440], [269, 390], [338, 448]];
+    const ESCALA = 1.3;
+    // Las estrellas escriben FELI PUMPLE BONITA: cada flor enciende una parte
+    // Cada letra son trazos; los puntos van de 0 a 1 (horizontal, vertical)
+    const TRAZOS = {
+      F: [[[1, 0], [0, 0], [0, .5], [0, 1]], [[0, .5], [.8, .5]]],
+      E: [[[1, 0], [0, 0], [0, .5], [0, 1], [1, 1]], [[0, .5], [.8, .5]]],
+      L: [[[0, 0], [0, .5], [0, 1], [1, 1]]],
+      I: [[[.5, 0], [.5, .5], [.5, 1]]],
+      P: [[[0, 1], [0, .5], [0, 0], [.75, 0], [1, .25], [.75, .5], [0, .5]]],
+      U: [[[0, 0], [0, .75], [.25, 1], [.75, 1], [1, .75], [1, 0]]],
+      M: [[[0, 1], [0, 0], [.5, .55], [1, 0], [1, 1]]],
+      B: [[[0, .5], [0, 0], [.7, 0], [.95, .25], [.7, .5], [0, .5], [0, 1], [.75, 1], [1, .75], [.7, .5]]],
+      O: [[[.3, 0], [.7, 0], [1, .25], [1, .75], [.7, 1], [.3, 1], [0, .75], [0, .25], [.3, 0]]],
+      N: [[[0, 1], [0, 0], [1, 1], [1, 0]]],
+      T: [[[0, 0], [.5, 0], [1, 0]], [[.5, 0], [.5, .5], [.5, 1]]],
+      A: [[[0, 1], [.25, .55], [.5, 0], [.75, .55], [1, 1]], [[.25, .55], [.75, .55]]]
+    };
+    const ANCHO = 30, ALTO = 38, HUECO = 14;
+    const PARTES = [[], [], [], [], []];
+    [['FELI', 122], ['PUMPLE', 173], ['BONITA', 224]].forEach(([palabra, arriba], renglon) => {
+      const anchos = [...palabra].map(c => c === 'I' ? 10 : ANCHO);
+      let x = 200 - (anchos.reduce((t, w) => t + w, 0) + HUECO * (palabra.length - 1)) / 2;
+      [...palabra].forEach((c, n) => {
+        // FELI / PUM / PLE / BON / ITA
+        const parte = renglon === 0 ? 0 : (renglon === 1 ? 1 : 3) + (n < 3 ? 0 : 1);
+        PARTES[parte].push(TRAZOS[c].map(t => t.map(([px, py]) => [x + px * anchos[n], arriba + py * ALTO])));
+        x += anchos[n] + HUECO;
+      });
+    });
+    const LETRAS = PARTES.map(letras => {
+      const trazos = letras.flat();
+      const puntos = new Map(trazos.flat().map(q => [q.join(), q]));
+      return { p: [...puntos.values()], d: trazos.map(t => 'M' + t.map(q => q.join(' ')).join('L')).join('') };
+    });
+    let actual = {}, abiertas = new Set(), pista = null, ctx = null, reloj = null, iniciada = false, espera = null;
+
+    for (let i = -280; i < 350; i++) { const c = el($('fondo'), 'circle', { cx: i >= 0 && i < 70 ? (i * 97) % 400 : ((i * 97) % 2000 + 2000) % 2000 - 800, cy: (((i * 53) % 380) + 380) % 380 - (i < 0 ? 250 : 0), r: i % 7 === 0 ? 1.6 : 0.8, fill: '#fff', class: 'parpadea' }); c.style.animationDelay = -(i % 9) / 3 + 's' }
+    for (let x = -900; x < 1300; x += 9) { const y = 585 + Math.abs(x * 7) % 45; el($('pasto'), 'path', { d: `M${x} ${y} q2 -14 ${Math.abs(x % 5) - 2} -24 q4 10 4 24z`, fill: '#1f4a35' }) }
+    // Florecitas en el pasto
+    for (let i = 0, x = -900; x < 1300; i++, x += 17) {
+      const cx = x + (i * 7) % 11, cy = 588 + (i * 29) % 90, color = ['#f28bb2', '#ffc25c', '#b9a5ff', '#ff8f70', '#7cc8ff', '#fdf3e1'][(i * 5) % 6];
+      el($('pasto'), 'path', { d: `M${cx} ${cy} q3 7 0 14`, stroke: '#3d9170', 'stroke-width': 1.3, fill: 'none' });
+      for (let k = 0; k < 5; k++)el($('pasto'), 'ellipse', { cx, cy: cy - 3.5, rx: 2.6, ry: 4, fill: color, transform: `rotate(${k * 72} ${cx} ${cy})` });
+      el($('pasto'), 'circle', { cx, cy, r: 1.8, fill: '#ffe9a8' });
+    }
+
+    for (let i = -10; i < 19; i++) { const g = el($('luciernagas'), 'g', { class: 'flota' }); g.style.animationDelay = -i * .7 + 's'; el(g, 'circle', { cx: i >= 0 && i < 9 ? (i * 131) % 380 + 10 : i * 67, cy: 330 + Math.abs(i * 67) % 230, r: 7, fill: 'url(#luz)', class: 'parpadea' }) }
+
+    for (let i = -46; i < 68; i++) {
+      const x = i * 19 + Math.abs(i % 3) * 5 - 8, y = 512 + Math.sin(i * 1.7) * 9, h = 22 + Math.abs(i * 13) % 24;
+      el($('pinos'), 'path', { d: `M${x} ${y - h} L${x + 5} ${y - h * .6} H${x + 3} L${x + 9} ${y - h * .25} H${x + 6} L${x + 12} ${y + 18} H${x - 12} L${x - 6} ${y - h * .25} H${x - 9} L${x - 3} ${y - h * .6} H${x - 5}Z`, fill: '#172243' })
+    }
+
+    // Estrellas fugaces: [x, y, segundos de espera, duración]
+    [[330, 130, 0, 7], [390, 270, 2.5, 9], [150, 110, 4, 8], [250, 300, 6, 11], [80, 200, 1.2, 10], [460, 160, 3.2, 8], [620, 90, 5, 9], [-60, 140, 7, 10], [800, 230, 2, 12]].forEach(([x, y, espera, dura]) => {
+      const e = el($('fugaces'), 'path', { class: 'fugaz', d: `M${x} ${y} l-42 24`, stroke: 'url(#cola)', 'stroke-width': 1.8, 'stroke-linecap': 'round' });
+      e.style.animationDelay = espera + 's'; e.style.animationDuration = dura + 's';
+    });
+
+    // Detalle al abrir una flor: chispas y una mariposa
+    function celebrar(x, y, color) {
+      const capa = el($('jardin'), 'g', { 'pointer-events': 'none' });
+      for (let k = 0; k < 14; k++) {
+        const a = k * Math.PI / 7, r = 48 + (k % 3) * 14;
+        const c = el(capa, 'circle', { cx: x, cy: y, r: k % 2 ? 2 : 3, fill: k % 2 ? '#fff6d0' : color, class: 'chispa' });
+        c.style.setProperty('--x', Math.cos(a) * r + 'px'); c.style.setProperty('--y', Math.sin(a) * r + 'px');
+      }
+      const llega = el(capa, 'g', { class: 'llega' }); llega.style.setProperty('--x', (x < 200 ? -120 : 120) + 'px');
+      const pos = el(llega, 'g', { transform: `translate(${x + 20} ${y - 30})` }), v = el(pos, 'g', { class: 'vuela' });
+      [-1, 1].forEach(lado => {
+        const ala = el(el(v, 'g', { transform: `scale(${lado} 1)` }), 'g', { class: 'ala' });
+        el(ala, 'path', { d: 'M0 0 C6 -14 18 -12 14 -2 C12 2 4 2 0 0Z', fill: color, stroke: '#fff', 'stroke-width': .8 });
+        el(ala, 'path', { d: 'M0 1 C10 1 14 10 7 11 C3 11 1 5 0 1Z', fill: color, stroke: '#fff', 'stroke-width': .8 });
+      });
+      el(v, 'ellipse', { rx: 1.4, ry: 7, fill: '#2b2340' });
+    }
+
+    function lluvia() {
+      for (let i = 0; i < 90; i++) {
+        const g = el($('lluvia'), 'g', { class: 'petalo' }); g.style.animationDuration = (10 + i % 7) + 's'; g.style.animationDelay = (3 + (i * 7) % 23 / 4) + 's';
+        el(g, 'path', { d: 'M0 0 C-7 5 -5 14 0 16 C5 14 7 5 0 0Z', fill: CONFIG.flores[i % CONFIG.flores.length].color, opacity: .85, transform: `translate(${(i * 137) % 1400 - 500} -30)` })
+      }
+    }
+    function sembrar() {
+      clearTimeout(espera); espera = null; $('siguiente').classList.remove('ver');
+      if (pista) { pista.pause(); pista = null }
+      abiertas = new Set(); $('jardin').textContent = ''; $('estrellas').textContent = ''; $('estrellas').classList.remove('fiesta'); $('lluvia').textContent = '';
+      $('abrir').style.display = 'none'; $('texto').textContent = 'Toca una semilla.'; $('cancion').textContent = ''; puntos();
+      const fondos = CONFIG.flores.map(() => el($('jardin'), 'g', {}));
+      CONFIG.flores.forEach((f, i) => {
+        const [x, y] = POS[i];
+        const extra = fondos[i];
+        const g = el($('jardin'), 'g', { class: 'semilla', role: 'button', tabindex: 0, 'aria-label': 'Semilla ' + (i + 1) });
+        el(g, 'circle', { cx: x, cy: 545, r: 34, fill: 'transparent' });
+        const sem = el(g, 'g', { class: 'semillita' });
+        el(sem, 'circle', { cx: x, cy: 545, r: 36, fill: 'url(#luz)', class: 'pulso' });
+        el(sem, 'circle', { cx: x, cy: 545, r: 23, fill: '#fdf3e1', stroke: '#ffd98a', 'stroke-width': 3 });
+        el(sem, 'ellipse', { cx: x, cy: 551, rx: 10, ry: 12, fill: '#a8682f' });
+        el(sem, 'path', { d: `M${x} 540 q-2 -8 0 -10 q-10 -7 -14 2 q7 7 14 -2 q10 -9 14 0 q-6 8 -14 0`, fill: '#3d9170', stroke: '#3d9170', 'stroke-width': 1.5 });
+        const tocar = () => abrir(g, i, extra);
+        g.addEventListener('click', tocar);
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar() } });
+      });
+    }
+
+    function puntos() {
+      $('cuenta').textContent = '';
+      $('cuenta').setAttribute('aria-label', abiertas.size + ' de ' + CONFIG.flores.length + ' flores');
+      CONFIG.flores.forEach((f, i) => { const p = document.createElement('i'); if (i < abiertas.size) p.className = 'si'; $('cuenta').appendChild(p) });
+    }
+
+    function flor(g, x, y, color) {
+      const m = el(el(g, 'g', { transform: `translate(${x} 575) scale(${ESCALA}) translate(${-x} -575)` }), 'g', { class: 'mece' });
+      el(m, 'path', { d: `M${x} 575 C${x - 25} ${(y + 575) / 2 + 30} ${x + 22} ${(y + 575) / 2 - 30} ${x} ${y}`, stroke: '#4fae84', 'stroke-width': 3.5, fill: 'none', pathLength: 1, class: 'tallo' });
+      const hy = (y + 575) / 2;
+      el(m, 'path', { d: `M${x} ${hy + 20} q-24 -2 -30 -22 q22 0 30 22 M${x} ${hy} q22 -4 27 -24 q-22 2 -27 24`, fill: '#3d9170', class: 'brote' });
+      const c = el(m, 'g', { class: 'brote' });
+      el(c, 'circle', { cx: x, cy: y, r: 44, fill: color, opacity: .16 });
+      [[10, 31, 12, .75, 0], [8, 23, 11, .95, 18], [6, 14, 8, 1, 0]].forEach(([n, largo, ancho, op, giro]) => {
+        for (let k = 0; k < n; k++)el(c, 'path', { d: `M${x} ${y} C${x - ancho} ${y - largo * .5} ${x - ancho * .7} ${y - largo} ${x} ${y - largo} C${x + ancho * .7} ${y - largo} ${x + ancho} ${y - largo * .5} ${x} ${y}Z`, fill: color, opacity: op, stroke: '#fff', 'stroke-opacity': .35, 'stroke-width': .6, transform: `rotate(${k * 360 / n + giro} ${x} ${y})` });
+        for (let k = 0; k < n; k++)el(c, 'path', { d: `M${x} ${y - 4} L${x} ${y - largo * .72}`, stroke: '#fff', 'stroke-width': .8, opacity: .4, transform: `rotate(${k * 360 / n + giro} ${x} ${y})` });
+      });
+      el(c, 'circle', { cx: x, cy: y, r: 7, fill: '#ffe9a8' });
+      for (let k = 0; k < 7; k++)el(c, 'circle', { cx: x + Math.cos(k * .9) * 4, cy: y + Math.sin(k * .9) * 4, r: 1, fill: '#a8661f' });
+    }
+
+    // Florecitas que brotan alrededor
+    function florecitas(capa, x, color) {
+      [[-30, 528], [28, 505], [-12, 488], [36, 558], [-36, 575]].forEach(([dx, y], n) => {
+        const g = el(capa, 'g', { class: 'brote' }), cx = x + dx + (x * (n + 3)) % 17 - 8;
+        g.style.animationDelay = (.4 + n * .15) + 's';
+        el(g, 'path', { d: `M${cx} ${y} q4 14 0 30`, stroke: '#3d9170', 'stroke-width': 1.5, fill: 'none' });
+        for (let k = 0; k < 5; k++)el(g, 'ellipse', { cx, cy: y - 5, rx: 3.5, ry: 6, fill: color, opacity: .85, transform: `rotate(${k * 72} ${cx} ${y})` });
+        el(g, 'circle', { cx, cy: y, r: 2.5, fill: '#ffe9a8' });
+      });
+    }
+
+    function estrella(x, y, destino) {
+      const g = el($('estrellas'), 'g', {});
+      el(g, 'circle', { r: 6, fill: 'url(#luz)', class: 'pulso' });
+      el(g, 'path', { d: 'M0-7 L1.6-1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6-1.6Z', fill: '#fff6d0', transform: 'scale(.65)' });
+      const [dx, dy] = destino, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      g.setAttribute('transform', `translate(${dx} ${dy})`);
+      if (quieto) return;
+      const t0 = performance.now() + 1100;
+      g.setAttribute('transform', `translate(${x} ${y})`);
+      (function paso(t) {
+        const p = Math.min(Math.max((t - t0) / 1800, 0), 1), e = 1 - Math.pow(1 - p, 3);
+        g.setAttribute('transform', `translate(${x + (dx - x) * e + Math.sin(p * 9) * 18 * (1 - p)} ${y + (dy - y) * e})`);
+        if (p < 1 && g.isConnected) requestAnimationFrame(paso);
+      })(performance.now());
+    }
+
+    function abrir(g, i, extra) {
+      const f = CONFIG.flores[i], [x, y] = POS[i];
+      if (!iniciada) { iniciada = true; musica(true) }
+      if (!abiertas.has(i)) {
+        g.querySelectorAll('.semillita').forEach(n => n.remove());
+        flor(g, x, y, f.color);
+        florecitas(extra, x, f.color);
+        const letra = LETRAS[abiertas.size];
+        el($('estrellas'), 'path', { d: letra.d, pathLength: 1, class: 'trazo' });
+        celebrar(x, 575 - (575 - y) * ESCALA, f.color);
+        letra.p.forEach(punto => estrella(x, 575 - (575 - y) * ESCALA, punto));
+        abiertas.add(i);
+      }
+      actual = f;
+      $('texto').textContent = f.mensaje;
+      $('cancion').textContent = '♪ ' + f.cancion;
+      puntos();
+      if (pista) { pista.pause(); pista = null }
+      if (f.audio) { pista = new Audio(f.audio); pista.play().catch(e => { if (e.name !== 'AbortError') $('cancion').textContent = '⚠ No se pudo reproducir ' + f.audio }) } else if (ctx) { nota(523 + i * 66, 0, .25) }
+      if (abiertas.size === CONFIG.flores.length && !$('lluvia').childNodes.length) { $('estrellas').classList.add('fiesta'); lluvia() }
+      $('abrir').style.display = 'inline-block';
+      // La flecha aparece cuando ya se abrieron las cinco y se escribió el mensaje
+      if (abiertas.size === CONFIG.flores.length && !espera) espera = setTimeout(() => $('siguiente').classList.add('ver'), 4500);
+    }
+
+    // Melodía suave tipo cajita de música
+    function nota(hz, cuando, vol) {
+      const t = ctx.currentTime + cuando, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * .3, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+      if (!ctx.eco) { const d = ctx.createDelay(), r = ctx.createGain(); d.delayTime.value = .35; r.gain.value = .38; d.connect(r).connect(d); d.connect(ctx.destination); ctx.eco = d }
+      o.connect(g); g.connect(ctx.destination); g.connect(ctx.eco); o.start(t); o.stop(t + 1.7);
+    }
+    const MELODIA = [523, 659, 784, 659, 587, 698, 880, 698];
+    function musica(on) {
+      clearInterval(reloj);
+      $('musica').setAttribute('aria-pressed', on); $('musica').textContent = on ? 'Silenciar' : 'Música';
+      if (!on) { if (pista) pista.pause(); return }
+      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume() } catch (e) { return }
+      let n = 0; reloj = setInterval(() => { if (!pista || pista.paused) { if (n % 8 === 0) [131, 196, 262].forEach(h => nota(h * (n % 16 ? .89 : 1), 0, .1)); nota(MELODIA[n++ % MELODIA.length], 0, .17) } }, 700);
+    }
+
+        $('saludo').textContent = CONFIG.saludo; $('cuerpo').textContent = CONFIG.carta; $('firma').textContent = CONFIG.firma;
+        $('musica').onclick = () => (iniciada = true, musica($('musica').getAttribute('aria-pressed') !== 'true'));
+    $('abrir').onclick = () => { $('cuerpo').textContent = actual.carta || CONFIG.carta; $('carta').classList.remove('oculta') };
+    $('cerrar').onclick = () => $('carta').classList.add('oculta');
+    $('otra').onclick = () => { $('carta').classList.add('oculta'); sembrar() };
+    sembrar();
+  </script>
+</body>
+
+</html>
