@@ -3624,7 +3624,11 @@ pantalla.update()
         addEventListener('resize', ajustar);
         ajustar();
 
-        $('play').onclick = () => {
+const cancion = new Audio('cancion-lirios.mp3');
+
+$('play').onclick = () => {
+  cancion.currentTime = 0;
+  cancion.play().catch(() => { $('aviso').textContent = '⚠ No se pudo reproducir Lirios.mp3'; });
             $('play').style.display = 'none';
             $('aviso').textContent = '';
             Sk.configure({
